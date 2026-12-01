@@ -1,5 +1,7 @@
 """Example module for the demo package"""
 
+from statistics import mean, variance
+
 from .logger_config import logger
 
 
@@ -10,9 +12,6 @@ def hello_world(message):
     logger.warning("This is WARN level log message")
     logger.error("This is ERROR level log message")
     return f"Hello world!: {message}"
-
-
-from statistics import mean, variance
 
 
 def summarize_data(data):
