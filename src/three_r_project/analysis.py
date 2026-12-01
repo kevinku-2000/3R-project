@@ -16,7 +16,10 @@ def hello_world(message):
 
 def summarize_data(data):
     """計算平均數與樣本變異數，至少需要兩筆數值。"""
-    values = [float(x) for x in data]
+    try:
+        values = [float(x) for x in data]
+    except (ValueError, TypeError) as exc:
+        raise ValueError("資料必須是數值") from exc
 
     if len(values) < 2:
         raise ValueError("至少需要兩筆資料才能計算樣本變異數")
